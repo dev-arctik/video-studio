@@ -112,3 +112,7 @@ Issues and pull requests are welcome, especially:
 - Rules in `WORKFLOW.md` that a real project proved wrong.
 
 Keep a change general: anything about one client belongs in that client's project, not here.
+
+## License
+
+[MIT](LICENSE). The sound effects in `studio/sound/sfx/` are CC0 (see their [LICENSE.md](studio/sound/sfx/LICENSE.md)).
