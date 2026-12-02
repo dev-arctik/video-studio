@@ -118,6 +118,8 @@ async function loadDiskScores() {
   } catch {}
 }
 const cell = (b, l) => (scores[`${b}/${l}`] ??= {});
+// Notes come from typing, imported files and scores.json on disk, so escape them before they go into innerHTML.
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 let view = "A";
 let soloLane = null;
@@ -148,7 +150,7 @@ function renderBrief(b) {
         <div class="lane-name">${l.name}</div>
         <div class="lane-sub">${l.sub}</div>
         ${CRITERIA.map(([k, label]) => starRow(b, l.id, k, label)).join("")}
-        <textarea data-note="${b}/${l.id}" placeholder="Notes: what you liked / didn't">${cell(b, l.id).note || ""}</textarea>
+        <textarea data-note="${b}/${l.id}" placeholder="Notes: what you liked / didn't">${esc(cell(b, l.id).note || "")}</textarea>
       </div>
     </article>`).join("");
   $("#main").innerHTML = `

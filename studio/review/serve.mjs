@@ -15,6 +15,15 @@ const PORT = Number(process.argv[2] || 4180);
 const TYPES = { ".html": "text/html; charset=utf-8", ".mp4": "video/mp4", ".json": "application/json", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".md": "text/plain; charset=utf-8" };
 
 const SCORES = join(ROOT, "judge", "scores.json");
+const HOST = "127.0.0.1";
+const LOCAL_NAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+// Only this machine may talk to the server: a Host check blocks DNS-rebinding pages, and an Origin check stops other sites from overwriting scores.
+const isLocalHost = (h) => LOCAL_NAMES.has(String(h || "").replace(/:\d+$/, ""));
+const isLocalOrigin = (o) => {
+  if (!o) return true; // same-origin fetches from older browsers and curl send no Origin
+  try { return LOCAL_NAMES.has(new URL(o).hostname); } catch { return false; }
+};
 
 // The judge PUTs its scores here so they survive reloads, server restarts and browser changes.
 function saveScores(req, res) {
@@ -36,8 +45,13 @@ function saveScores(req, res) {
 }
 
 createServer((req, res) => {
-  if (req.method === "PUT" && new URL(req.url, "http://x").pathname === "/judge/scores.json") return saveScores(req, res);
-  let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (!isLocalHost(req.headers.host)) return res.writeHead(403).end("local only");
+  let path;
+  try { path = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return res.writeHead(400).end("bad url"); } // a stray % must not crash the server
+  if (req.method === "PUT" && path === "/judge/scores.json") {
+    if (!isLocalOrigin(req.headers.origin)) return res.writeHead(403).end("cross-origin write refused");
+    return saveScores(req, res);
+  }
   if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(ROOT, path));
   // Never serve anything outside VideoTMP/ (blocks ../ traversal).
@@ -60,4 +74,4 @@ createServer((req, res) => {
   res.writeHead(200, { ...headers, "Content-Length": st.size });
   if (req.method === "HEAD") return res.end();
   createReadStream(file).pipe(res);
-}).listen(PORT, () => console.log(`judge: http://localhost:${PORT}/judge/  (serving ${ROOT})`));
+}).listen(PORT, HOST, () => console.log(`judge: http://localhost:${PORT}/judge/  (serving ${ROOT}, this machine only)`));
