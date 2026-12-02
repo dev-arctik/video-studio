@@ -1,0 +1,14 @@
+{
+  "_about": "studio/profiles/web-hero.json — delivery target used by WORKFLOW.md step 0; safe values are pixels from each edge.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "safe": {
+    "top": 0,
+    "bottom": 0,
+    "sides": 0
+  },
+  "loudness": null,
+  "length": "6–15 s seamless loop",
+  "notes": "Silent (strip audio), small file (H.264, CRF 26+), first and last frame match for a clean loop."
+}

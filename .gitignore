@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.mp4
+*.mov
+*.webm
+# Public repo: client projects and client brand kits stay on the studio machine; only the template and example brand are shared.
+projects/*
+!projects/_template/
+studio/brands/*
+!studio/brands/_example/
+projects/**/drafts/**
+projects/**/final/**
+projects/**/audio/**/*.wav
+!studio/sound/sfx/*.wav

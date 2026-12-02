@@ -1,0 +1,17 @@
+{
+  "_about": "studio/profiles/instagram-reel.json — delivery target used by WORKFLOW.md step 0; safe values are pixels from each edge.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "safe": {
+    "top": 220,
+    "bottom": 670,
+    "sides": 60
+  },
+  "loudness": {
+    "lufs": -14,
+    "truePeak": -1.5
+  },
+  "length": "7–90 s; 12–30 s works best for completion",
+  "notes": "Caption, buttons and progress bar cover the bottom; keep text above y≈1250. Hook readable on mute by 0.5 s."
+}

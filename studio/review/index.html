@@ -1,0 +1,300 @@
+<!--
+  judge/index.html
+  The test judge: watch the same brief from all 6 lanes side by side (synced), score each video on motion / look / sound / overall,
+  and see per-lane averages and per-brief winners. Scores live in this browser's localStorage; Export/Import moves them as JSON.
+  Open directly (file://) or serve VideoTMP/ with any static server. Videos are read from ../lanes/<lane>/renders/<brief>.mp4.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Lab Judge</title>
+<style>
+  :root {
+    --bg: #FBF6EC; --panel: #FFFFFF; --sand: #F3EBDB; --ink: #14202B; --muted: #5C6773; --line: rgba(20,32,43,.12);
+    --teal: #0F4C5C; --gold: #C9973A; --gold-ink: #7A5A17; --win: #1E7A4C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B1620; --panel: #12212E; --sand: #1A2C3B; --ink: #EDE6D8; --muted: #9AA6B2; --line: rgba(237,230,216,.12); --teal: #5FB3C4; --gold: #E2B45C; --gold-ink: #E2B45C; --win: #5CC98E; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  h1 { font-size: 17px; margin: 0 8px 0 0; letter-spacing: .02em; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  .tab[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  button.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; }
+  button.btn:hover { border-color: var(--gold); }
+  main { padding: 16px; max-width: 1800px; margin: 0 auto; }
+  .brief-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 12px; }
+  .brief-head h2 { margin: 0; font-size: 20px; }
+  .brief-head p { margin: 0; color: var(--muted); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.solo { outline: 2px solid var(--gold); }
+  .vwrap { position: relative; aspect-ratio: 9 / 16; background: #000; }
+  .vwrap video { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .vwrap video[hidden], .missing[hidden] { display: none; }
+  .missing { position: absolute; inset: 0; display: grid; place-items: center; color: #9AA6B2; font-size: 13px; text-align: center; padding: 12px; }
+  .solo-btn { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 999px; padding: 4px 10px; font: 12px system-ui; cursor: pointer; background: rgba(0,0,0,.55); color: #fff; }
+  .card.solo .solo-btn { background: var(--gold); color: #14202B; }
+  .meta { padding: 10px 12px 12px; display: grid; gap: 6px; }
+  .lane-name { font-weight: 700; }
+  .lane-sub { color: var(--muted); font-size: 12px; margin-top: -4px; }
+  .row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; font-size: 13px; }
+  .stars { display: flex; gap: 2px; }
+  .stars button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font: 12px system-ui; padding: 0; }
+  .stars button.on { background: var(--gold); border-color: var(--gold); color: #14202B; font-weight: 700; }
+  textarea { width: 100%; min-height: 44px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 13px system-ui; padding: 6px 8px; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--sand); font-size: 13px; }
+  td.best { color: var(--win); font-weight: 700; }
+  .scroll { overflow-x: auto; margin-bottom: 22px; }
+  h3 { margin: 18px 0 8px; font-size: 16px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Video Lab Judge</h1>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="tools">
+    <button class="btn" id="oneByOne">▶ One by one (sound)</button>
+    <button class="btn" id="playAll">▶ All together (muted)</button>
+    <button class="btn" id="pauseAll">❚❚ Stop</button>
+    <button class="btn" id="export">Export scores</button>
+    <label class="btn">Import<input type="file" id="import" accept="application/json" class="sr"></label>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+// Lanes and briefs are the single source of truth for both the grid and the overview table.
+const LANES = [
+  { id: "01-hyperframes", name: "HyperFrames", sub: "HTML + GSAP (HeyGen)" },
+  { id: "02-remotion", name: "Remotion", sub: "official skills" },
+  { id: "03-remotion-styles", name: "Remotion + styles", sub: "animation-styles pack" },
+  { id: "04-animate", name: "animate", sub: "canvas, own audio" },
+  { id: "05-code-animations", name: "code-animations", sub: "canvas + Web Audio score" },
+  { id: "06-manim", name: "Manim", sub: "3b1b-style explainer" },
+];
+const BRIEFS = [
+  { id: "A", name: "Verse pair", desc: "Qur'an 35:15 + BG 7.7 kinetic type · 15 s · tests typography" },
+  { id: "B", name: "Who am I? hook", desc: "fast struck-out identities · 12 s · tests rhythm & hook" },
+  { id: "C", name: "Coverings diagram", desc: "rūḥ / nafs / jasad rings · 15 s · tests explainer diagrams" },
+  { id: "D", name: "Logo reveal", desc: "lattice → roundel · 12 s · tests polish & the one impact" },
+  { id: "E", name: "Restless mind", desc: "particles chaos → stillness · 15 s · tests organic motion" },
+];
+const CRITERIA = [["motion", "Motion"], ["look", "Look"], ["sound", "Sound"], ["overall", "Overall"]];
+const KEY = "videolab-judge-v1";
+
+// Scores live in two places: judge/scores.json on disk (via serve.mjs, survives restarts and browsers) and
+// localStorage (instant, works if the server lacks the save endpoint). Storage can throw — never let it break the page.
+let scores = {};
+try { scores = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { scores = {}; }
+let saveTimer;
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(scores)); } catch {}
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    fetch("scores.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ savedAt: new Date().toISOString(), lanes: LANES, briefs: BRIEFS, scores }) }).catch(() => {});
+  }, 400);
+};
+
+// Merge the disk copy under the browser copy: field by field, this browser's newer edits win.
+async function loadDiskScores() {
+  try {
+    const r = await fetch("scores.json", { cache: "no-store" });
+    if (!r.ok) return;
+    const disk = (await r.json()).scores || {};
+    for (const [k, v] of Object.entries(disk)) scores[k] = { ...v, ...(scores[k] || {}) };
+    save();
+  } catch {}
+}
+const cell = (b, l) => (scores[`${b}/${l}`] ??= {});
+
+let view = "A";
+let soloLane = null;
+const $ = (s, r = document) => r.querySelector(s);
+const videos = () => [...document.querySelectorAll("video")];
+
+function renderTabs() {
+  const items = [...BRIEFS.map((b) => [b.id, `${b.id} · ${b.name}`]), ["overview", "Overview"]];
+  $("#tabs").innerHTML = items.map(([id, label]) => `<button class="tab" role="tab" aria-selected="${id === view}" data-view="${id}">${label}</button>`).join("");
+}
+
+function starRow(b, l, key, label) {
+  const v = cell(b, l)[key] || 0;
+  const btns = [1, 2, 3, 4, 5].map((n) => `<button class="${n <= v ? "on" : ""}" data-b="${b}" data-l="${l}" data-k="${key}" data-n="${n}" aria-label="${label} ${n}">${n}</button>`).join("");
+  return `<div class="row"><span>${label}</span><div class="stars">${btns}</div></div>`;
+}
+
+function renderBrief(b) {
+  const brief = BRIEFS.find((x) => x.id === b);
+  const cards = LANES.map((l) => `
+    <article class="card ${soloLane === l.id ? "solo" : ""}" data-lane="${l.id}">
+      <div class="vwrap">
+        <video src="../lanes/${l.id}/renders/${b}.mp4" playsinline preload="metadata" muted></video>
+        <div class="missing" hidden>Not rendered yet<br>lanes/${l.id}/renders/${b}.mp4</div>
+        <button class="solo-btn" data-solo="${l.id}">▶ play</button>
+      </div>
+      <div class="meta">
+        <div class="lane-name">${l.name}</div>
+        <div class="lane-sub">${l.sub}</div>
+        ${CRITERIA.map(([k, label]) => starRow(b, l.id, k, label)).join("")}
+        <textarea data-note="${b}/${l.id}" placeholder="Notes: what you liked / didn't">${cell(b, l.id).note || ""}</textarea>
+      </div>
+    </article>`).join("");
+  $("#main").innerHTML = `
+    <div class="brief-head"><h2>${brief.id} · ${brief.name}</h2><p>${brief.desc}</p></div>
+    <p class="hint">▶ on a card plays just that video with sound. “One by one” plays all six in turn with sound. “All together” plays them muted and in sync to compare motion. Scores save automatically to judge/scores.json.</p>
+    <div class="grid">${cards}</div>`;
+  videos().forEach((v) => {
+    v.addEventListener("ended", () => onEnded(v));
+    const msg = v.nextElementSibling;
+    const show = (text) => { v.hidden = true; msg.hidden = false; msg.innerHTML = text; };
+    // Decide "missing" from the server's answer (404), not the media error event. If the server can't be reached
+    // at all, say so and keep retrying — the page then recovers by itself once the server is back.
+    const check = () => {
+      if (!v.isConnected) return; // card was replaced by a tab switch
+      fetch(v.getAttribute("src"), { method: "HEAD", cache: "no-store" })
+        .then((r) => {
+          if (r.ok) { if (v.hidden) { v.hidden = false; msg.hidden = true; v.load(); } }
+          else show(`Not rendered yet<br>${v.getAttribute("src").replace("../", "")}`);
+        })
+        .catch(() => { show("Server not reachable<br>Is the “video judge” terminal running?<br>Retrying…"); setTimeout(check, 3000); });
+    };
+    check();
+    let retries = 0;
+    v.addEventListener("error", () => {
+      if (v.error?.code === MediaError.MEDIA_ERR_NETWORK && retries++ < 3) setTimeout(() => v.load(), 400 * retries);
+    });
+  });
+}
+
+const avg = (xs) => (xs.length ? xs.reduce((a, c) => a + c, 0) / xs.length : null);
+const fmt = (x) => (x == null ? "–" : x.toFixed(1));
+
+function renderOverview() {
+  // Per-brief overall: lanes × briefs; the highest score in each brief column is marked as the winner.
+  const overall = LANES.map((l) => BRIEFS.map((b) => cell(b.id, l.id).overall ?? null));
+  const colBest = BRIEFS.map((_, j) => Math.max(...overall.map((r) => r[j] ?? -1)));
+  const rowsA = LANES.map((l, i) => `<tr><td><b>${l.name}</b></td>${overall[i].map((v, j) => `<td class="${v != null && v === colBest[j] ? "best" : ""}">${fmt(v)}</td>`).join("")}<td><b>${fmt(avg(overall[i].filter((v) => v != null)))}</b></td></tr>`).join("");
+
+  // Per-criterion averages across all briefs: which lane is best at motion, look, sound.
+  const crit = LANES.map((l) => CRITERIA.map(([k]) => avg(BRIEFS.map((b) => cell(b.id, l.id)[k]).filter((v) => v != null))));
+  const critBest = CRITERIA.map((_, j) => Math.max(...crit.map((r) => r[j] ?? -1)));
+  const rowsB = LANES.map((l, i) => `<tr><td><b>${l.name}</b></td>${crit[i].map((v, j) => `<td class="${v != null && v === critBest[j] ? "best" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("");
+
+  const rated = Object.values(scores).filter((s) => s.overall).length;
+  $("#main").innerHTML = `
+    <p class="hint">${rated} of ${LANES.length * BRIEFS.length} videos rated. Green = best in that column.</p>
+    <h3>Overall score per brief</h3>
+    <div class="scroll"><table><thead><tr><th>Lane</th>${BRIEFS.map((b) => `<th>${b.id} · ${b.name}</th>`).join("")}<th>Avg</th></tr></thead><tbody>${rowsA}</tbody></table></div>
+    <h3>Average by quality</h3>
+    <div class="scroll"><table><thead><tr><th>Lane</th>${CRITERIA.map(([, label]) => `<th>${label}</th>`).join("")}</tr></thead><tbody>${rowsB}</tbody></table></div>`;
+}
+
+function render() {
+  renderTabs();
+  view === "overview" ? renderOverview() : renderBrief(view);
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.view) { stopAll(); view = t.dataset.view; render(); return; }
+  if (t.dataset.n) {
+    const c = cell(t.dataset.b, t.dataset.l);
+    const n = +t.dataset.n;
+    c[t.dataset.k] = c[t.dataset.k] === n ? undefined : n; // clicking the same score again clears it
+    save();
+    t.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.n <= (c[t.dataset.k] || 0)));
+    return;
+  }
+  if (t.dataset.solo) {
+    // Clicking the card that is already playing stops it; any other card takes over.
+    if (mode === "solo" && soloLane === t.dataset.solo) stopAll();
+    else playSolo(t.dataset.solo, "solo");
+  }
+});
+document.addEventListener("input", (e) => {
+  if (!e.target.dataset.note) return;
+  const [b, l] = e.target.dataset.note.split("/");
+  cell(b, l).note = e.target.value;
+  save();
+});
+
+// Playback modes: "solo" = one card with sound, "queue" = every lane in turn with sound, "all" = six muted in sync.
+let mode = null;
+const playable = () => videos().filter((v) => !v.hidden);
+const cardOf = (v) => v.closest(".card");
+const videoOf = (lane) => $(`.card[data-lane="${lane}"] video`);
+
+function markPlaying(lane) {
+  document.querySelectorAll(".card").forEach((card) => {
+    const on = card.dataset.lane === lane;
+    card.classList.toggle("solo", on);
+    $(".solo-btn", card).textContent = on ? "❚❚ playing" : "▶ play";
+  });
+}
+
+function stopAll() {
+  mode = null;
+  soloLane = null;
+  videos().forEach((v) => { v.pause(); v.muted = true; });
+  markPlaying(null);
+}
+
+function playSolo(lane, newMode) {
+  videos().forEach((v) => { v.pause(); v.muted = true; });
+  const v = videoOf(lane);
+  if (!v || v.hidden) return;
+  mode = newMode;
+  soloLane = lane;
+  markPlaying(lane);
+  v.currentTime = 0;
+  v.muted = false;
+  v.play().catch(() => {});
+}
+
+function onEnded(v) {
+  if (mode === "all") { playable().forEach((x) => { x.currentTime = 0; x.play().catch(() => {}); }); return; }
+  if (mode === "queue") {
+    // Advance to the next rendered lane; stop after the last one.
+    const list = playable();
+    const next = list[list.indexOf(v) + 1];
+    next ? playSolo(cardOf(next).dataset.lane, "queue") : stopAll();
+    return;
+  }
+  if (mode === "solo") stopAll();
+}
+
+$("#oneByOne").onclick = () => { const first = playable()[0]; if (first) playSolo(cardOf(first).dataset.lane, "queue"); };
+// Sync: every video restarts from 0 together so the same beat is on screen in all six at once.
+$("#playAll").onclick = () => { stopAll(); mode = "all"; playable().forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); }); };
+$("#pauseAll").onclick = stopAll;
+
+$("#export").onclick = () => {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), lanes: LANES, briefs: BRIEFS, scores }, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "videolab-scores.json" });
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("#import").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { scores = JSON.parse(await f.text()).scores || {}; save(); render(); } catch { alert("That file isn't a judge export."); }
+};
+
+render();
+loadDiskScores().then(render);
+</script>
+</body>
+</html>

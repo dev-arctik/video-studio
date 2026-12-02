@@ -1,0 +1,272 @@
+{
+  "savedAt": "2026-12-01T11:34:25.430Z",
+  "lanes": [
+    {
+      "id": "01-hyperframes",
+      "name": "HyperFrames",
+      "sub": "HTML + GSAP (HeyGen)"
+    },
+    {
+      "id": "02-remotion",
+      "name": "Remotion",
+      "sub": "official skills"
+    },
+    {
+      "id": "03-remotion-styles",
+      "name": "Remotion + styles",
+      "sub": "animation-styles pack"
+    },
+    {
+      "id": "04-animate",
+      "name": "animate",
+      "sub": "canvas, own audio"
+    },
+    {
+      "id": "05-code-animations",
+      "name": "code-animations",
+      "sub": "canvas + Web Audio score"
+    },
+    {
+      "id": "06-manim",
+      "name": "Manim",
+      "sub": "3b1b-style explainer"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "A",
+      "name": "Verse pair",
+      "desc": "Qur'an 35:15 + BG 7.7 kinetic type · 15 s · tests typography"
+    },
+    {
+      "id": "B",
+      "name": "Who am I? hook",
+      "desc": "fast struck-out identities · 12 s · tests rhythm & hook"
+    },
+    {
+      "id": "C",
+      "name": "Coverings diagram",
+      "desc": "rūḥ / nafs / jasad rings · 15 s · tests explainer diagrams"
+    },
+    {
+      "id": "D",
+      "name": "Logo reveal",
+      "desc": "lattice → roundel · 12 s · tests polish & the one impact"
+    },
+    {
+      "id": "E",
+      "name": "Restless mind",
+      "desc": "particles chaos → stillness · 15 s · tests organic motion"
+    }
+  ],
+  "scores": {
+    "A/01-hyperframes": {
+      "motion": 2,
+      "look": 1,
+      "sound": 2,
+      "overall": 2
+    },
+    "A/02-remotion": {
+      "motion": 3,
+      "look": 1,
+      "sound": 2,
+      "overall": 3,
+      "note": "the thread is very weird "
+    },
+    "A/03-remotion-styles": {
+      "look": 1,
+      "motion": 3,
+      "sound": 2,
+      "overall": 3
+    },
+    "A/04-animate": {
+      "sound": 4,
+      "motion": 4,
+      "look": 3,
+      "overall": 4,
+      "note": "this is lovely... best of all in this"
+    },
+    "A/05-code-animations": {
+      "look": 5,
+      "motion": 5,
+      "sound": 5,
+      "overall": 5,
+      "note": "perfect smooth animation and sound... looks like best control overall"
+    },
+    "A/06-manim": {
+      "motion": 4,
+      "look": 1,
+      "sound": 1,
+      "overall": 3,
+      "note": "alignment issue... it tried to be creative but fucked up"
+    },
+    "B/01-hyperframes": {
+      "sound": 2,
+      "look": 3,
+      "motion": 4,
+      "note": "inconsitent sound doesnt feel right",
+      "overall": 3
+    },
+    "B/02-remotion": {
+      "note": "inconsistent sounds",
+      "overall": 3,
+      "sound": 1,
+      "look": 3,
+      "motion": 4
+    },
+    "B/03-remotion-styles": {
+      "motion": 4,
+      "look": 5,
+      "sound": 2,
+      "overall": 4,
+      "note": "best visual, dont like the sound same issue as before... but love the design."
+    },
+    "B/04-animate": {
+      "motion": 5,
+      "look": 3,
+      "sound": 5,
+      "overall": 4,
+      "note": "best sound but plain visual which is good but not eye catching animation is smooth"
+    },
+    "B/05-code-animations": {
+      "motion": 3,
+      "look": 3,
+      "sound": 3,
+      "overall": 3,
+      "note": "overall balanced things are good but not great... "
+    },
+    "B/06-manim": {
+      "motion": 1,
+      "look": 1,
+      "sound": 1,
+      "overall": 1,
+      "note": "didnt like anything here,... looks like there is no efforts"
+    },
+    "C/01-hyperframes": {
+      "motion": 3,
+      "look": 4,
+      "sound": 2,
+      "overall": 3,
+      "note": "this is good and balanced... sound can be better but looks good... motion is nice also"
+    },
+    "C/02-remotion": {
+      "motion": 2,
+      "look": 1,
+      "sound": 3,
+      "overall": 1,
+      "note": "stuff is overllapping,.. and its basic looks"
+    },
+    "C/03-remotion-styles": {
+      "look": 4,
+      "motion": 3,
+      "sound": 2,
+      "overall": 3,
+      "note": "there is a bit of overlap but the look is really good... and motion is smooth... sound is mid but rest is fine"
+    },
+    "C/04-animate": {
+      "sound": 4,
+      "look": 3,
+      "motion": 4,
+      "overall": 4,
+      "note": "best sound and animation was also good... "
+    },
+    "C/05-code-animations": {
+      "look": 5,
+      "note": "alignment was best and easy to understand... animation was also nice and it made sense with sound",
+      "motion": 4,
+      "sound": 3,
+      "overall": 4
+    },
+    "C/06-manim": {
+      "motion": 3,
+      "look": 2,
+      "sound": 3,
+      "overall": 3,
+      "note": "sound was on animation but the looks didnt feel good"
+    },
+    "D/01-hyperframes": {
+      "note": "looks amazing sound not great",
+      "motion": 3,
+      "look": 4,
+      "sound": 1,
+      "overall": 3
+    },
+    "D/02-remotion": {
+      "note": "better animation and looks but sound is bad",
+      "motion": 4,
+      "look": 5,
+      "sound": 1,
+      "overall": 4
+    },
+    "D/03-remotion-styles": {
+      "motion": 2,
+      "look": 4,
+      "sound": 1,
+      "overall": 3,
+      "note": "better frame and looks... and good motion looked like fire cracker... but not good sound"
+    },
+    "D/04-animate": {
+      "sound": 4,
+      "note": "better sound and amazing sfx",
+      "look": 4,
+      "motion": 3,
+      "overall": 2
+    },
+    "D/05-code-animations": {
+      "sound": 4,
+      "look": 3,
+      "motion": 3,
+      "overall": 3,
+      "note": "sound cordination wiht animation that vhooos is nice"
+    },
+    "D/06-manim": {
+      "look": 2,
+      "motion": 3,
+      "sound": 1,
+      "overall": 3,
+      "note": "animation fast but didnt carry any emotion"
+    },
+    "E/01-hyperframes": {
+      "note": "bad visibility and sound overall not good",
+      "overall": 1,
+      "sound": 1,
+      "look": 1,
+      "motion": 1
+    },
+    "E/02-remotion": {
+      "note": "good readability, sound not good",
+      "motion": 1,
+      "look": 2,
+      "sound": 1,
+      "overall": 1
+    },
+    "E/03-remotion-styles": {
+      "note": "not readable... concept good but bad sound",
+      "overall": 1,
+      "sound": 1,
+      "look": 2,
+      "motion": 2
+    },
+    "E/04-animate": {
+      "note": "sound good... animation nice... readable and transisition to calm sound is nice",
+      "overall": 3,
+      "sound": 3,
+      "look": 2,
+      "motion": 3
+    },
+    "E/05-code-animations": {
+      "note": "lloud sound to calm is nice best reprecentation in visual and good motion ",
+      "overall": 4,
+      "sound": 4,
+      "look": 3,
+      "motion": 4
+    },
+    "E/06-manim": {
+      "motion": 4,
+      "look": 4,
+      "sound": 1,
+      "overall": 3,
+      "note": "sound worst but looks were nice but readbility was okay... motion was nice too"
+    }
+  }
+}

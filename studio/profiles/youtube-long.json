@@ -1,0 +1,17 @@
+{
+  "_about": "studio/profiles/youtube-long.json — delivery target used by WORKFLOW.md step 0; safe values are pixels from each edge.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "safe": {
+    "top": 54,
+    "bottom": 54,
+    "sides": 96
+  },
+  "loudness": {
+    "lufs": -14,
+    "truePeak": -1.5
+  },
+  "length": "any; plan chapters, hook in first 30 s, visual change every 20–40 s",
+  "notes": "Also render 3840x2160 if the brief asks for 4K. Keep the bottom-right clear in the last 20 s for end screens."
+}
