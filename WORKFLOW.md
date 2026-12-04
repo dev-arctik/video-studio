@@ -71,6 +71,9 @@ Codex image rules:
 - Size follows the profile: 9:16 → `1024x1536`, 16:9 → `1536x1024` or `2048x1152`, square → `1024x1024` (edges multiples of 16, ratio ≤ 3:1).
 - Write the prompt as a structured brief (use, subject, composition, light, palette, constraints), say which side stays empty for text, and add `no text, no logos, no watermark` unless text is wanted.
 - Save the prompt beside the image as `<name>.prompt.md`.
+- **Cut-outs placed into a scene** (creatures, people, objects) must make physical sense in the real frame: standing on a surface they could stand on (no animals walking on water), at believable scale for their distance, with no unintended overlaps, and with contact points that meet (feet on the ground, a muzzle at the bowl). Check this on stills from the real build, not only on loose composites; the first "Who Am I?" creature pass failed all three.
+- **Still means still.** A figure at rest holds perfectly still on whole pixels; stop-motion stepping and paper jitter apply only while it moves. Constant idle jitter reads as vibration, not craft (requester, "Every Soul" v02).
+- **No visible crop edges.** Landscape strips (trees, hills, banks, towns) span past both frame edges at every camera position, and each strip's base hides behind the next nearer layer. A straight machine-cut edge inside the frame always reads as broken; the first "Every Soul" draft showed a rectangular tree strip that the requester, not QA, caught.
 - **Always look at the image** before using it: against the brief, against the brand's respect rules, contrast where text will sit, and inside the real frame. Codex grades its own output as perfect every time, so that is not a check.
 - If Codex is missing or signed out, stop and tell the requester; never install or sign in on their behalf.
 
@@ -79,6 +82,7 @@ Every asset gets a `manifest.json` entry: file, source (code / brand / codex / s
 ### 5 · Sound → `audio/`
 - Voice first when there is speech; everything else sits under it. The voice comes from step 2 (`audio/voice/voice.mp3`) or a recording; Sound never re-generates it.
 - Music bed: licensed or provided by the client (never synthesised sine pads); record the licence.
+- **No long pauses.** Designed holds stay short (about 1–1.5 s after a verse or question; a few seconds of reading time only for long on-screen text), the voice has no gap over ~2 s inside a scene, and only a deliberate beat (like a hook cut, ≤ 1 s) is true silence; every other pause carries the bed or ambience.
 - Score and hits composed on the spec's timeline: whoosh peaks on the fastest motion frame, one loudest moment per short piece, a beat of near-silence before a big reveal, 3–4 sound families at most.
 - Master to the profile's loudness with `studio/sound/master.mjs --keep-audio` (default −14 LUFS, true peak ≤ −1.5 dBTP). Sparse mixes cannot honestly reach −14 LUFS; add a bed instead of squashing hits.
 
@@ -86,9 +90,10 @@ Every asset gets a `manifest.json` entry: file, source (code / brand / codex / s
 - One composition per video, scenes as separate files so long videos render and re-render per scene.
 - Default engine: `studio/engine/` (Canvas 2D in one HTML file per piece, every frame a pure function of time, Web Audio score, headless render). Another engine is allowed when the brief needs it; record why in `log.md`. Re-validate any engine at full length before committing a long video to it.
 - Fonts load from files only. Render each profile the brief asks for into a new `drafts/vNN/` folder; never overwrite an earlier draft.
+- **The picture follows the voice.** While someone is speaking, something new reaches the screen at least every ~6–8 s (an element enters, a word or label appears, the camera changes direction, a diagram builds a step), ideally on the spoken word it illustrates (`timings.json`). A new composition or cut at least every ~20–30 s. Slow drift keeps a frame alive but does not count as a beat: the first "Who Am I?" draft drifted through 65 s of explanation with no new picture and felt like audio with a wallpaper.
 
 ### 7 · QA → `review/qa.md` (automatic, before anyone watches)
-Checks, per profile: resolution, frame rate, exact duration; no blank, frozen or tiled frames; text inside the profile's safe zones; text contrast ≥ 4.5:1 against what is actually behind it (text sits on calm plates, never over busy motion); quotes match `spec.json` character for character; brand fonts loaded and every glyph present; loudness and true peak; sound present at every marked hit. Fix and re-run up to 3 times, then report what still fails.
+Checks, per profile: resolution, frame rate, exact duration; no blank, frozen or tiled frames; **visual beats** (no stretch of narration longer than ~8 s without a new visual event, and no ~30 s without a new composition, measured from the build's event marks plus frame-difference spikes, never from drift alone); text inside the profile's safe zones; text contrast ≥ 4.5:1 against what is actually behind it (text sits on calm plates, never over busy motion); quotes match `spec.json` character for character; brand fonts loaded and every glyph present; loudness and true peak; sound present at every marked hit. Fix and re-run up to 3 times, then report what still fails. **Batch fixes into one render per round:** collect every QA failure and review note first, check the fixes on the built page (stills, `beats.mjs`, contrast) without a full render, then render once. A full long-video render costs 7–12 min; the first "Who Am I?" pass rendered v02, v03 and v04 one after another as fixes trickled in, and v03 was thrown away.
 
 ### 8 · Review → `review/notes.md` · ◆ gate
 Serve the project with `node studio/review/serve.mjs` and review drafts side by side (variants, versions). Notes go into `review/notes.md` with timestamps. **Gate:** the requester approves the final cut.
