@@ -11,7 +11,7 @@ You supply every asset in the spec's asset needs (WORKFLOW step 4).
 `assets/` (`made/`, `generated/`, `licensed/`, `manifest.json`).
 
 ## How you work
-1. Read the asset needs in `script/spec.json`. For each, pick the source in order: **code** → **brand assets** (`studio/brands/<brand>/`) → **Codex image bridge** → **licensed stock**.
+1. Read the asset needs in `script/spec.json`. For each, pick the source in order: **code** → **brand assets** (`studio/brands/<brand>/`) → **studio library** (`studio/library/<style>/`, used in place, never copied or edited) → **Codex image bridge** → **licensed stock**. After delivery, add liked new pieces in a library style back to the library, with a catalog entry and prompt (WORKFLOW §5).
 2. Codex images: `~/.claude/skills/codex-image-bridge/scripts/gen.sh <out.png> "<prompt>" <size>`, always **in the background** (4–6 min each; run several at once). Size from the profile (9:16 → `1024x1536`, 16:9 → `1536x1024`/`2048x1152`, square → `1024x1024`). Structured prompt: use, subject, composition, light, palette, constraints; name the side that stays empty for text; `no text, no logos, no watermark` unless text is wanted. Save `<name>.prompt.md` beside each image.
    - Always run gen.sh with `< /dev/null`. `codex exec` also reads extra prompt text from stdin, so a call whose stdin stays open (a background shell, a heredoc in the same command) hangs forever on "Reading additional input from stdin...".
    - If a log still shows only that line after a few minutes, stop the job and relaunch it with stdin closed.

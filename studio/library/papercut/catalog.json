@@ -1,0 +1,1571 @@
+{
+ "_about": [
+  "studio/library/papercut/catalog.json",
+  "Catalog of the shared paper-cut cut-out library: one entry per PNG with its anchors (in that PNG's own pixels), hinged parts, suitable scenes, prompt and origin.",
+  "Anchors: ground = feet row; shoulder/pivot = where an arm's pivot pins on its body; hand/grip = where props attach; other keys are named per piece.",
+  "Two pixel scales: 'cast-1024' pieces share one scale (adult standing = 1024 px); 'riverbank-2048' pieces were cut for a 2048x1152 frame."
+ ],
+ "pieces": [
+  {
+   "id": "sky-night",
+   "file": "landscape/sky-night.png",
+   "category": "landscape",
+   "description": "deep midnight-blue paper sky, full frame, opaque",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "night",
+    "stars",
+    "reflection"
+   ],
+   "prompt": "prompts/sky-night.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sky-predawn",
+   "file": "landscape/sky-predawn.png",
+   "category": "landscape",
+   "description": "deep blue to violet paper sky, full frame, opaque",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "pre-dawn",
+    "waiting",
+    "quiet"
+   ],
+   "prompt": "prompts/sky-predawn.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sky-sunrise",
+   "file": "landscape/sky-sunrise.png",
+   "category": "landscape",
+   "description": "warm orange to rose paper sky, full frame, opaque; tint it for dusk",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "sunrise",
+    "dusk",
+    "hope"
+   ],
+   "prompt": "prompts/sky-sunrise.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sky-day",
+   "file": "landscape/sky-day.png",
+   "category": "landscape",
+   "description": "soft pale blue to cream paper sky, full frame, opaque",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "day",
+    "town",
+    "family"
+   ],
+   "prompt": "prompts/sky-day.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sky-sunset",
+   "file": "landscape/sky-sunset.png",
+   "category": "landscape",
+   "description": "warm red-orange to golden sunset paper sky, full frame, opaque",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": false,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/sky-sunset.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "sun",
+   "file": "landscape/sun.png",
+   "category": "landscape",
+   "description": "round paper sun disc",
+   "size": [
+    504,
+    511
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "sunrise",
+    "day"
+   ],
+   "prompt": "prompts/sun.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sun-sunset",
+   "file": "landscape/sun-sunset.png",
+   "category": "landscape",
+   "description": "yellow paper sun disc with a faint warm lower edge, small",
+   "size": [
+    190,
+    192
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/sun-sunset.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "moon-crescent",
+   "file": "landscape/moon-crescent.png",
+   "category": "landscape",
+   "description": "cream paper crescent moon",
+   "size": [
+    317,
+    384
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "night"
+   ],
+   "prompt": "prompts/moon-crescent.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "stars",
+   "file": "landscape/stars.png",
+   "category": "landscape",
+   "description": "sheet of small scattered cut stars, transparent between, full frame",
+   "size": [
+    2048,
+    1152
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "night"
+   ],
+   "prompt": "prompts/stars.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "hills",
+   "file": "landscape/hills.png",
+   "category": "landscape",
+   "description": "layered strip of 2-3 hill bands, wider than the frame for parallax",
+   "size": [
+    2560,
+    525
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "any outdoor"
+   ],
+   "prompt": "prompts/hills.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "trees-far",
+   "file": "landscape/trees-far.png",
+   "category": "landscape",
+   "description": "far tree-line strip, wider than the frame",
+   "size": [
+    2560,
+    240
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "any outdoor"
+   ],
+   "prompt": "prompts/trees-far.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "trees-far-thin",
+   "file": "landscape/trees-far-thin.png",
+   "category": "landscape",
+   "description": "thin far tree-line of layered green canopy, 2400 wide",
+   "size": [
+    2400,
+    119
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "sunset"
+   ],
+   "prompt": "prompts/trees-far-thin.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "town-rooftops",
+   "file": "landscape/town-rooftops.png",
+   "category": "landscape",
+   "description": "far small-town rooftop strip, no signs",
+   "size": [
+    2560,
+    326
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "town",
+    "community"
+   ],
+   "prompt": "prompts/town-rooftops.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "river",
+   "file": "landscape/river.png",
+   "category": "landscape",
+   "description": "broad blue paper river band, 2560 wide",
+   "size": [
+    2560,
+    372
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "river",
+    "day",
+    "night (tinted)"
+   ],
+   "prompt": "prompts/river.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "river-thin",
+   "file": "landscape/river-thin.png",
+   "category": "landscape",
+   "description": "cornflower river band with pale wave strips, 2150 wide",
+   "size": [
+    2150,
+    309
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "sunset"
+   ],
+   "prompt": "prompts/river-thin.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "wave-long-1",
+   "file": "landscape/wave-long-1.png",
+   "category": "landscape",
+   "description": "thin full-width wave strip that slides over the river (flattened to 2560x80)",
+   "size": [
+    2560,
+    80
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "river"
+   ],
+   "prompt": "prompts/wave-long-1.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "wave-long-2",
+   "file": "landscape/wave-long-2.png",
+   "category": "landscape",
+   "description": "second thin full-width wave strip (flattened to 2560x80)",
+   "size": [
+    2560,
+    80
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "river"
+   ],
+   "prompt": "prompts/wave-long-2.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "ripple-1",
+   "file": "landscape/ripple-1.png",
+   "category": "landscape",
+   "description": "short pale-blue ripple sliver 1 of 3, slides on the river",
+   "size": [
+    900,
+    23
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "river"
+   ],
+   "prompt": "prompts/ripple-1.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "ripple-2",
+   "file": "landscape/ripple-2.png",
+   "category": "landscape",
+   "description": "short pale-blue ripple sliver 2 of 3, slides on the river",
+   "size": [
+    780,
+    25
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "river"
+   ],
+   "prompt": "prompts/ripple-2.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "ripple-3",
+   "file": "landscape/ripple-3.png",
+   "category": "landscape",
+   "description": "short pale-blue ripple sliver 3 of 3, slides on the river",
+   "size": [
+    620,
+    23
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "river"
+   ],
+   "prompt": "prompts/ripple-3.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "bank-far",
+   "file": "landscape/bank-far.png",
+   "category": "landscape",
+   "description": "thin pale-tan far sandbank strip, 2400 wide",
+   "size": [
+    2400,
+    38
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank"
+   ],
+   "prompt": "prompts/bank-far.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "sand-back",
+   "file": "landscape/sand-back.png",
+   "category": "landscape",
+   "description": "back sand stratum, caramel ochre, transparent above its wavy top edge",
+   "size": [
+    2048,
+    422
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "desert"
+   ],
+   "prompt": "prompts/sand-back.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "sand-middle",
+   "file": "landscape/sand-middle.png",
+   "category": "landscape",
+   "description": "middle sand stratum, golden ochre",
+   "size": [
+    2048,
+    354
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "desert"
+   ],
+   "prompt": "prompts/sand-middle.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "sand-front",
+   "file": "landscape/sand-front.png",
+   "category": "landscape",
+   "description": "front sand stratum, orange tan",
+   "size": [
+    2048,
+    259
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank",
+    "desert"
+   ],
+   "prompt": "prompts/sand-front.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-1",
+   "file": "landscape/glint-1.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 1 of 9 for the water (longest first)",
+   "size": [
+    300,
+    26
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-1.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-2",
+   "file": "landscape/glint-2.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 2 of 9 for the water (longest first)",
+   "size": [
+    260,
+    23
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-2.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-3",
+   "file": "landscape/glint-3.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 3 of 9 for the water (longest first)",
+   "size": [
+    240,
+    23
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-3.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-4",
+   "file": "landscape/glint-4.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 4 of 9 for the water (longest first)",
+   "size": [
+    200,
+    20
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-4.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-5",
+   "file": "landscape/glint-5.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 5 of 9 for the water (longest first)",
+   "size": [
+    180,
+    21
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-5.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-6",
+   "file": "landscape/glint-6.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 6 of 9 for the water (longest first)",
+   "size": [
+    140,
+    12
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-6.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-7",
+   "file": "landscape/glint-7.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 7 of 9 for the water (longest first)",
+   "size": [
+    120,
+    10
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-7.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-8",
+   "file": "landscape/glint-8.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 8 of 9 for the water (longest first)",
+   "size": [
+    90,
+    9
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-8.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "glint-9",
+   "file": "landscape/glint-9.png",
+   "category": "landscape",
+   "description": "golden sun-path sliver 9 of 9 for the water (longest first)",
+   "size": [
+    59,
+    6
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sunset",
+    "riverbank"
+   ],
+   "prompt": "prompts/glint-9.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "mosque",
+   "file": "architecture/mosque.png",
+   "category": "architecture",
+   "description": "mosque silhouette, dome and two minarets, slate-blue paper, no people",
+   "size": [
+    899,
+    690
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "faith traditions (far, small)"
+   ],
+   "prompt": "prompts/mosque.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "temple",
+   "file": "architecture/temple.png",
+   "category": "architecture",
+   "description": "temple silhouette with a shikhara spire, slate-blue paper, no people",
+   "size": [
+    705,
+    801
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "faith traditions (far, small)"
+   ],
+   "prompt": "prompts/temple.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "seeker-standing",
+   "file": "people/seeker/standing.png",
+   "category": "people",
+   "description": "the Seeker, ordinary adult seen from behind, standing still, arms at sides",
+   "size": [
+    397,
+    1055
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 1054
+   },
+   "scenes": [
+    "opening",
+    "question",
+    "looking at the horizon"
+   ],
+   "prompt": "prompts/seeker-standing.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "seeker-kneeling",
+   "file": "people/seeker/kneeling.png",
+   "category": "people",
+   "description": "the Seeker seen from behind, kneeling, head slightly bowed",
+   "size": [
+    375,
+    721
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 720
+   },
+   "scenes": [
+    "reflection",
+    "humility"
+   ],
+   "prompt": "prompts/seeker-kneeling.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "boy-body",
+   "file": "people/boy/body.png",
+   "category": "people",
+   "description": "boy of about 8, standing, 3/4 right, without his right arm",
+   "size": [
+    233,
+    659
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 658,
+    "shoulder": [
+     53,
+     251
+    ]
+   },
+   "scenes": [
+    "family",
+    "childhood"
+   ],
+   "prompt": "prompts/boy-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "arm-right": "people/boy/arm-right.png"
+   }
+  },
+  {
+   "id": "boy-arm-right",
+   "file": "people/boy/arm-right.png",
+   "category": "people",
+   "description": "the boy's right arm, raised forward, hand open",
+   "size": [
+    284,
+    141
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     26,
+     87
+    ],
+    "hand": [
+     259,
+     46
+    ]
+   },
+   "scenes": [
+    "family"
+   ],
+   "prompt": "prompts/boy-arm-right.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/boy/body.png",
+   "side": "right"
+  },
+  {
+   "id": "girl-standing",
+   "file": "people/girl/standing.png",
+   "category": "people",
+   "description": "girl of about 5-6 in a red dress, standing, 3/4 right, one piece",
+   "size": [
+    275,
+    577
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 576
+   },
+   "scenes": [
+    "family",
+    "childhood"
+   ],
+   "prompt": "prompts/girl-standing.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "woman-body",
+   "file": "people/woman/body.png",
+   "category": "people",
+   "description": "woman of about 35 in a teal tunic, standing, 3/4 right, without her right arm",
+   "size": [
+    350,
+    1020
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 1019,
+    "shoulder": [
+     109,
+     300
+    ]
+   },
+   "scenes": [
+    "family",
+    "everyday life"
+   ],
+   "prompt": "prompts/woman-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "arm-right": "people/woman/arm-right.png"
+   }
+  },
+  {
+   "id": "woman-arm-right",
+   "file": "people/woman/arm-right.png",
+   "category": "people",
+   "description": "her whole right arm, forearm forward at chest height, palm open and up",
+   "size": [
+    306,
+    241
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     47,
+     45
+    ],
+    "hand": [
+     278,
+     170
+    ]
+   },
+   "scenes": [
+    "family"
+   ],
+   "prompt": "prompts/woman-arm-right.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/woman/body.png",
+   "side": "right"
+  },
+  {
+   "id": "man-body",
+   "file": "people/man/body.png",
+   "category": "people",
+   "description": "man of about 40 in a rust shirt, standing, 3/4 right, without his right arm (left arm hangs at the front)",
+   "size": [
+    344,
+    1055
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 1054,
+    "shoulder": [
+     73,
+     316
+    ]
+   },
+   "scenes": [
+    "family",
+    "worker",
+    "flag-bearer"
+   ],
+   "prompt": "prompts/man-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "arm-right": "people/man/arm-right.png"
+   }
+  },
+  {
+   "id": "man-arm-right",
+   "file": "people/man/arm-right.png",
+   "category": "people",
+   "description": "his whole right arm, forearm forward, loose fist (back of the hand to camera); holds tools or flag at hand",
+   "size": [
+    280,
+    293
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     58,
+     50
+    ],
+    "hand": [
+     255,
+     238
+    ]
+   },
+   "scenes": [
+    "worker",
+    "flag-bearer"
+   ],
+   "prompt": "prompts/man-arm-right.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/man/body.png",
+   "side": "right"
+  },
+  {
+   "id": "elder-woman-body",
+   "file": "people/elder-woman/body.png",
+   "category": "people",
+   "description": "elder woman of about 75 with a cane in her far hand, standing, 3/4 right, without her right arm",
+   "size": [
+    518,
+    989
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 988,
+    "shoulder": [
+     161,
+     357
+    ]
+   },
+   "scenes": [
+    "family",
+    "age",
+    "wisdom"
+   ],
+   "prompt": "prompts/elder-woman-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "arm-right": "people/elder-woman/arm-right.png"
+   }
+  },
+  {
+   "id": "elder-woman-arm-right",
+   "file": "people/elder-woman/arm-right.png",
+   "category": "people",
+   "description": "the elder's free right arm, forward, hand open",
+   "size": [
+    334,
+    323
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     31,
+     89
+    ],
+    "hand": [
+     305,
+     285
+    ]
+   },
+   "scenes": [
+    "family"
+   ],
+   "prompt": "prompts/elder-woman-arm-right.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/elder-woman/body.png",
+   "side": "right"
+  },
+  {
+   "id": "praying-man-body",
+   "file": "people/praying-man/body.png",
+   "category": "people",
+   "description": "young man kneeling in generic open-handed prayer, side view facing right; keeps both upper arms and the far (left) arm, without his right forearm",
+   "size": [
+    493,
+    721
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 720,
+    "elbow": [
+     237,
+     408
+    ]
+   },
+   "scenes": [
+    "prayer",
+    "devotion (generic)"
+   ],
+   "prompt": "prompts/praying-man-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "forearm-right": "people/praying-man/forearm-right.png"
+   }
+  },
+  {
+   "id": "praying-man-forearm-right",
+   "file": "people/praying-man/forearm-right.png",
+   "category": "people",
+   "description": "his right forearm and open hand, tucks under the near sleeve cuff at the elbow",
+   "size": [
+    234,
+    198
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     22,
+     161
+    ],
+    "hand": [
+     213,
+     29
+    ]
+   },
+   "scenes": [
+    "prayer"
+   ],
+   "prompt": "prompts/praying-man-forearm-right.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/praying-man/body.png",
+   "side": "right"
+  },
+  {
+   "id": "meditator-seated",
+   "file": "people/meditator/seated.png",
+   "category": "people",
+   "description": "woman seated cross-legged, eyes closed, hands on knees, front view, one piece",
+   "size": [
+    511,
+    618
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 617
+   },
+   "scenes": [
+    "meditation",
+    "stillness"
+   ],
+   "prompt": "prompts/meditator-seated.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "serving-woman-body",
+   "file": "people/serving-woman/body.png",
+   "category": "people",
+   "description": "woman leaning forward to offer, side view facing right, without her arms",
+   "size": [
+    393,
+    1009
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "ground": 1008,
+    "shoulder": [
+     171,
+     282
+    ]
+   },
+   "scenes": [
+    "service",
+    "giving"
+   ],
+   "prompt": "prompts/serving-woman-body.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "hinged": {
+    "arms": "people/serving-woman/arms.png"
+   }
+  },
+  {
+   "id": "serving-woman-arms",
+   "file": "people/serving-woman/arms.png",
+   "category": "people",
+   "description": "both offering arms and open hands as one piece (no object)",
+   "size": [
+    368,
+    305
+   ],
+   "alpha": true,
+   "scale": "cast-1024",
+   "anchors": {
+    "pivot": [
+     34,
+     83
+    ],
+    "hand": [
+     335,
+     238
+    ]
+   },
+   "scenes": [
+    "service",
+    "giving"
+   ],
+   "prompt": "prompts/serving-woman-arms.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04",
+   "part_of": "people/serving-woman/body.png",
+   "side": "both"
+  },
+  {
+   "id": "riverbank-man-kneeling-lower",
+   "file": "people/riverbank-man/kneeling-lower.png",
+   "category": "people",
+   "description": "young man kneeling on one knee, lower body (hips, legs, sandals), side view facing right",
+   "size": [
+    622,
+    356
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {
+    "hip": [
+     163,
+     150
+    ],
+    "ground": 354
+   },
+   "scenes": [
+    "riverbank",
+    "kindness to animals"
+   ],
+   "prompt": "prompts/riverbank-man-kneeling-lower.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "assembly": {
+    "note": "draw order lower, upper, hands-bowl, forearms (in the source scene the deer sat between hands-bowl and forearms); offsets are each piece's top-left relative to this file's top-left",
+    "kneeling-upper": [
+     70,
+     -276
+    ],
+    "kneeling-forearms": [
+     296,
+     82
+    ],
+    "kneeling-hands-bowl": [
+     411,
+     200
+    ]
+   }
+  },
+  {
+   "id": "riverbank-man-kneeling-upper",
+   "file": "people/riverbank-man/kneeling-upper.png",
+   "category": "people",
+   "description": "his upper body and head, leaning forward, breathes from the hip",
+   "size": [
+    444,
+    466
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {
+    "pivot": [
+     93,
+     426
+    ]
+   },
+   "scenes": [
+    "riverbank"
+   ],
+   "prompt": "prompts/riverbank-man-kneeling-upper.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "part_of": "people/riverbank-man/kneeling-lower.png"
+  },
+  {
+   "id": "riverbank-man-kneeling-forearms",
+   "file": "people/riverbank-man/kneeling-forearms.png",
+   "category": "people",
+   "description": "his forearms reaching down to the bowl",
+   "size": [
+    244,
+    245
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "riverbank"
+   ],
+   "prompt": "prompts/riverbank-man-kneeling-forearms.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "part_of": "people/riverbank-man/kneeling-lower.png"
+  },
+  {
+   "id": "riverbank-man-kneeling-hands-bowl",
+   "file": "people/riverbank-man/kneeling-hands-bowl.png",
+   "category": "people",
+   "description": "his hands holding a clay bowl of water",
+   "size": [
+    216,
+    150
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {
+    "rim": [
+     145,
+     42
+    ]
+   },
+   "scenes": [
+    "riverbank",
+    "giving water"
+   ],
+   "prompt": "prompts/riverbank-man-kneeling-hands-bowl.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "part_of": "people/riverbank-man/kneeling-lower.png"
+  },
+  {
+   "id": "deer-drinking",
+   "file": "animals/deer/drinking.png",
+   "category": "animals",
+   "description": "spotted stag (chital) facing left, head lowered to drink; one piece cut into hinged parts in code",
+   "size": [
+    770,
+    493
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {
+    "muzzle": [
+     33,
+     418
+    ],
+    "neck_pivot": [
+     320,
+     195
+    ],
+    "ear_base": [
+     153,
+     244
+    ],
+    "tail_root": [
+     725,
+     72
+    ]
+   },
+   "scenes": [
+    "riverbank",
+    "animals",
+    "kindness"
+   ],
+   "prompt": "prompts/deer-drinking.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "hinge_notes": "One piece. Cut it in code with clip shapes: head+neck rotate about neck_pivot (cut diagonally from the withers to the throat, body drawn over the seam), the ear rotates about ear_base, the tail about tail_root; the muzzle should touch the bowl rim on every dip. Facing left, so a positive angle lifts the head."
+  },
+  {
+   "id": "bird-wings-up",
+   "file": "animals/bird/wings-up.png",
+   "category": "animals",
+   "description": "small brown bird flying right, wings up (frame 1 of 2)",
+   "size": [
+    64,
+    53
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sky",
+    "freedom"
+   ],
+   "prompt": "prompts/bird-wings-up.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "frames_with": "animals/bird/wings-down.png"
+  },
+  {
+   "id": "bird-wings-down",
+   "file": "animals/bird/wings-down.png",
+   "category": "animals",
+   "description": "the same bird, wings down (frame 2 of 2)",
+   "size": [
+    64,
+    50
+   ],
+   "alpha": true,
+   "scale": "riverbank-2048",
+   "anchors": {},
+   "scenes": [
+    "sky",
+    "freedom"
+   ],
+   "prompt": "prompts/bird-wings-down.prompt.md",
+   "origin": "riverbank-4.3",
+   "date": "2026-12-02",
+   "frames_with": "animals/bird/wings-up.png"
+  },
+  {
+   "id": "lamp",
+   "file": "props/lamp.png",
+   "category": "props",
+   "description": "small paper oil lamp with a flame",
+   "size": [
+    299,
+    244
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {
+    "pivot": [
+     258,
+     100
+    ]
+   },
+   "scenes": [
+    "night",
+    "knowledge",
+    "inner light"
+   ],
+   "prompt": "prompts/lamp.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "tools",
+   "file": "props/tools.png",
+   "category": "props",
+   "description": "worker's hammer and spade together",
+   "size": [
+    500,
+    472
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {
+    "pivot": [
+     252,
+     300
+    ]
+   },
+   "scenes": [
+    "work",
+    "worker"
+   ],
+   "prompt": "prompts/tools.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "flag",
+   "file": "props/flag.png",
+   "category": "props",
+   "description": "plain flag on a pole, one diagonal teal/cream split, no real country",
+   "size": [
+    433,
+    700
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {
+    "pivot": [
+     42,
+     36
+    ],
+    "grip": [
+     42,
+     511
+    ]
+   },
+   "scenes": [
+    "identity",
+    "nation (generic)"
+   ],
+   "prompt": "prompts/flag.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bowl",
+   "file": "props/bowl.png",
+   "category": "props",
+   "description": "clay bowl of pale blue water, on its own",
+   "size": [
+    399,
+    271
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "giving water",
+    "simplicity"
+   ],
+   "prompt": "prompts/bowl.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "book-closed",
+   "file": "props/book-closed.png",
+   "category": "props",
+   "description": "closed plain cream hardback book, no symbols",
+   "size": [
+    600,
+    503
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "scripture (generic)",
+    "study"
+   ],
+   "prompt": "prompts/book-closed.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "book-open",
+   "file": "props/book-open.png",
+   "category": "props",
+   "description": "the same book open, blank pages",
+   "size": [
+    899,
+    505
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "study",
+    "quote"
+   ],
+   "prompt": "prompts/book-open.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "scroll",
+   "file": "props/scroll.png",
+   "category": "props",
+   "description": "paper scroll, half unrolled, blank",
+   "size": [
+    1200,
+    438
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "quote",
+    "history"
+   ],
+   "prompt": "prompts/scroll.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "frame-manuscript",
+   "file": "props/frame-manuscript.png",
+   "category": "props",
+   "description": "illuminated-manuscript page border in gold and teal, transparent blank centre for text drawn in code",
+   "size": [
+    1599,
+    983
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "quote",
+    "verse"
+   ],
+   "prompt": "prompts/frame-manuscript.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "card-cream",
+   "file": "props/card-cream.png",
+   "category": "props",
+   "description": "cream paper card with deckled edges, for text drawn in code",
+   "size": [
+    1599,
+    891
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "titles",
+    "quotes"
+   ],
+   "prompt": "prompts/card-cream.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "card-midnight",
+   "file": "props/card-midnight.png",
+   "category": "props",
+   "description": "the same card in midnight blue",
+   "size": [
+    1599,
+    861
+   ],
+   "alpha": true,
+   "scale": "free",
+   "anchors": {},
+   "scenes": [
+    "titles",
+    "night"
+   ],
+   "prompt": "prompts/card-midnight.prompt.md",
+   "origin": "every-soul-kit",
+   "date": "2026-12-04"
+  }
+ ],
+ "style": {
+  "reference": "style/reference-riverbank.png",
+  "person_reference": "style/reference-person.png",
+  "prompt_block": "style/style-prompt.md"
+ }
+}

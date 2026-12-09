@@ -63,8 +63,9 @@ For each asset need in the spec, pick the source in this order:
 |---|---|---|
 | 1 | **Code** (`assets/made/`) | type, diagrams, shapes, charts, patterns, anything that must stay sharp or editable |
 | 2 | **Brand assets** (`studio/brands/<brand>/`) | logos, approved photos, backgrounds |
-| 3 | **Codex image bridge** (`assets/generated/`) | painterly or photo-like images code cannot draw: illustrated scenes, textures, atmospheric backgrounds |
-| 4 | **Licensed stock or footage** (`assets/licensed/` + `LICENSES.md`) | real-world footage or photos the brand does not have |
+| 3 | **Studio library** (`studio/library/<style>/`, e.g. `papercut/`) | reusable cut-outs already made and liked: landscapes, architecture, people with hinged parts, animals, props. Point the build at the library files (never copy, never edit them); see the library's `catalog.json` for anchors |
+| 4 | **Codex image bridge** (`assets/generated/`) | painterly or photo-like images neither code nor the library has. For a library style, start the prompt from its `style/style-prompt.md`, and add liked new pieces back to the library after delivery |
+| 5 | **Licensed stock or footage** (`assets/licensed/` + `LICENSES.md`) | real-world footage or photos the brand does not have |
 
 Codex image rules:
 - Run `~/.claude/skills/codex-image-bridge/scripts/gen.sh <out.png> "<prompt>" <size>` **in the background**; each image takes 4–6 minutes, several can run in parallel.
@@ -107,6 +108,8 @@ After publishing: what the numbers said (watch time, retention, shares/sends, cl
 ## 5. Promote, don't predict
 
 A visual piece moves from a project into `studio/brands/<brand>/` (a series signature) only after it has been used and liked **three times**. Until then it stays a cookbook reference. Plumbing (a QA check, a profile, a sound tool) can be promoted as soon as a second project needs it.
+
+**Exception, the studio library:** generic cut-outs in a house style the requester has chosen (today: paper-cut) go into `studio/library/<style>/` as soon as the requester likes them, with no client logos, names or text, so future videos reuse them instead of regenerating. Each piece gets a catalog entry (anchors, hinged parts, prompt, origin). Pieces are **moved** there, so the library is their single home and projects point at it; a library file is **never overwritten**, and an improved piece gets a new name (`-v2`), so a finished film always re-renders exactly as made. The library is public in the repo, so check every piece is safe to share.
 
 ## 6. Project folder
 

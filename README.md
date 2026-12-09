@@ -75,6 +75,7 @@ studio/
   review/            side-by-side review page with scores saved to disk
   qa/                automatic check scripts (grows with each project)
   cookbook/          past films and techniques to copy, never import
+  library/papercut/  reusable paper-cut cut-outs (landscape, architecture, people, animals, props) with anchors
   brands/_example/   template for a client brand kit
 projects/_template/  copied to start every video
 ```
